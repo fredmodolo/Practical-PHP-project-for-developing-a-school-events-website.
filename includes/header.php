@@ -3,8 +3,12 @@ if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
 
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 $nome_usuario = isset($_SESSION['user_name']) ? htmlspecialchars($_SESSION['user_name']) : '';
-$esta_logado = isset($_SESSION['user_id']); 
+$esta_logado = isset($_SESSION['user_id']);
 ?>
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
     <div class="container-fluid">
@@ -22,10 +26,7 @@ $esta_logado = isset($_SESSION['user_id']);
                         <a class="nav-link" href="dashboard.php">Dashboard</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="criar_eventos.php">Criar Evento</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="meus_eventos.php">Meus Eventos</a>
+                        <a class="nav-link" href="criar_evento.php">Criar Evento</a>
                     </li>
                 <?php endif; ?>
             </ul>
